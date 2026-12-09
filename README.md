@@ -219,9 +219,30 @@ SOR files follow the Bellcore/Telcordia SR-4731 standard for OTDR (Optical Time-
 
 ---
 
-## License
+## License and source provenance
 
-MIT — see [LICENSE](LICENSE).
+The original `sor-reader` code is available under the [MIT License](LICENSE).
+Third-party material is subject to its applicable terms.
 
-Ported from [pyOTDR](https://github.com/sid5432/pyOTDR) (GPL-3.0) by Sidney Li.
-The port is a clean-room reimplementation in TypeScript, licensed under MIT.
+The [npm registry metadata for `sor-reader@1.0.0`](https://registry.npmjs.org/sor-reader/1.0.0)
+identifies the source as
+[`eabdefec95a1ff00ee48ca8f4368a69b942d9fac`](https://github.com/ismaelvega/sor-reader/tree/eabdefec95a1ff00ee48ca8f4368a69b942d9fac).
+The TypeScript embedded in the published source maps matches that revision, and
+the published JavaScript and declaration files rebuild byte for byte from it.
+The [published 1.0.0 archive](https://registry.npmjs.org/sor-reader/-/sor-reader-1.0.0.tgz)
+declares MIT in `package.json` and predates the `LICENSE` file.
+
+The TypeScript parser runs without a pyOTDR dependency and was built to match
+[pyOTDR](https://github.com/sid5432/pyOTDR) output. The release source explicitly
+references the upstream implementation. For example, the
+[`KeyEvents` decoder](https://github.com/ismaelvega/sor-reader/blob/eabdefec95a1ff00ee48ca8f4368a69b942d9fac/src/keyevents.ts)
+follows the same event-labeling rules and uses the same diagnostic strings as
+[pyOTDR's decoder](https://github.com/sid5432/pyOTDR/blob/b9bd1ae12ed34324e9e126bf85f8e102b41ce9ee/pyotdr/keyevents.py).
+pyOTDR's [repository license](https://github.com/sid5432/pyOTDR/blob/b9bd1ae12ed34324e9e126bf85f8e102b41ce9ee/LICENSE)
+contains the GPL version 3 text, and its [package metadata](https://pypi.org/project/pyotdr/2.1.1/)
+identifies the license as GPL v3 or later.
+
+The `.sor`, `.json`, and `.dat` fixtures for `demo_ab`, `M200_Sample_005_S13`,
+and `sample1310_lowDR` in the 1.0.0 source revision match the nine corresponding
+files in [pyOTDR's sample data](https://github.com/sid5432/pyOTDR/tree/b9bd1ae12ed34324e9e126bf85f8e102b41ce9ee/data)
+byte for byte. The npm archive omits those fixtures.
