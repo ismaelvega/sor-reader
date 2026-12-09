@@ -1,6 +1,6 @@
 {
   "name": "sor-reader",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Zero-dependency TypeScript parser for OTDR SOR (Standard OTDR Record) files. Supports Bellcore/Telcordia SR-4731 v1.x and v2.x. Works in Node.js and browsers.",
   "type": "module",
   "main": "./dist/index.cjs",

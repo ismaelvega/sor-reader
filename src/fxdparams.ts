@@ -13,7 +13,7 @@
  */
 
 import { BinaryReader } from "./reader.js";
-import { BlockInfo } from "./types.js";
+import { BlockInfo, FxdParamsRaw } from "./types.js";
 import { SOL, UNIT_MAP, TRACE_TYPE_MAP } from "./constants.js";
 import { InvalidBlockError, MissingBlockError } from "./errors.js";
 
